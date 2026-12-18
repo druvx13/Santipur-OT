@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Santipur OT — Legacy &amp; Modernized Unicode Devanagari Foundry</title>
+  <meta name="description" content="Download legacy (2006) and modernized dual-script dev2+deva Unicode builds of Santipur OT, compile custom ZIP bundles in your browser with a Web Worker, and test with live ITRANS v5.30 &amp; Unicode Devanagari.">
+  <meta name="theme-color" content="#173d2d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/unicode/SantipurOT-Unicode.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Santipur OT",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "description": "Classical Devanagari calligraphic OpenType font (2006 original and modernized v2.0 dual-script dev2+deva Unicode build) with browser-side ZIP compiler and ITRANS v5.30 type tester.",
+    "url": "https://github.com/druvx13/Santipur-OT",
+    "author": {
+      "@type": "Person",
+      "name": "Tikhomirov L.S. (LP das)"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Santipur OT Home">
+        <span class="brand-mark" aria-hidden="true" lang="sa-Deva">ॐ</span>
+        <span>Santipur OT</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#compiler">Compiler</a></li>
+          <li><a href="#specimens">Specimens</a></li>
+          <li><a href="#playground">Playground</a></li>
+          <li><a href="#upgrades">Docs</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <a class="gh-pill" href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer" aria-label="View Santipur OT on GitHub (opens in new tab)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="top"></div>
+
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="badge">OpenType Devanagari &bull; Dual-Script v2.0</div>
+        <p class="hero-deva" lang="sa-Deva" aria-label="Shantipur O T, Samskritam">शान्तिपुर ओटी &bull; संस्कृतम्</p>
+        <h1 id="hero-title">Santipur OT: Legacy &amp; Modernized Unicode</h1>
+        <p class="hero-lead">
+          Classical Devanagari calligraphic typeface created by Tikhomirov L.S. (LP&nbsp;das, 2006),
+          preserved in its original legacy release and modernized with dual-script
+          <code class="inline">dev2</code>&nbsp;+&nbsp;<code class="inline">deva</code> OpenType shaping,
+          Vedic accents, and Itranslator&nbsp;2003-matched <code class="inline">repha&nbsp;+&nbsp;bindu</code> ligatures.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-dl-uni" href="fonts/unicode/SantipurOT-Unicode.ttf" download="SantipurOT-Unicode.ttf">Download Modernized TTF</a>
+          <button type="button" class="btn btn-vermilion" id="hero-dl-zip">Compile &amp; Download ZIP</button>
+          <a class="btn btn-outline" href="#playground">Try Live Type Tester</a>
+        </div>
+
+        <dl class="stats-grid" aria-label="Key typeface specifications">
+          <div class="stat-card">
+            <dt class="stat-lbl">Total Glyphs (Legacy: 739)</dt>
+            <dd class="stat-val" style="margin:0;">741</dd>
+          </div>
+          <div class="stat-card">
+            <dt class="stat-lbl">Dual-Script OpenType GSUB</dt>
+            <dd class="stat-val" style="margin:0;">dev2 + deva</dd>
+          </div>
+          <div class="stat-card">
+            <dt class="stat-lbl">PUA Match w/ Sanskrit 2003</dt>
+            <dd class="stat-val" style="margin:0;">399 / 400</dd>
+          </div>
+          <div class="stat-card">
+            <dt class="stat-lbl">Repha + Bindu Ligatures</dt>
+            <dd class="stat-val" style="margin:0;">6 Fixed</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. Downloads -->
+    <section id="downloads" aria-labelledby="downloads-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Direct Binaries</span>
+          <h2 id="downloads-title">Download the Fonts</h2>
+          <p>Grab verified desktop and web font binaries directly—no JavaScript or server processing required.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card featured">
+            <span class="pill pill-uni">Recommended &bull; v2.0</span>
+            <h3>Santipur OT Unicode</h3>
+            <p class="dl-sub">Modernized dual-script <code class="inline">dev2</code>&nbsp;+&nbsp;<code class="inline">deva</code> build with Vedic marks and unified <code class="inline">repha + bindu</code> geometry.</p>
+            <ul class="dl-meta">
+              <li><span>Glyphs / UPM</span><strong>741 / 2000</strong></li>
+              <li><span>GSUB / GPOS Scripts</span><strong>dev2, deva, DFLT</strong></li>
+              <li><span>Added Codepoints</span><strong>U+1CDA, U+2010, U+A8F3</strong></li>
+              <li><span>TTF / WOFF / WOFF2</span><strong>127 KB / 69 KB / 51 KB</strong></li>
+            </ul>
+            <div class="dl-btns">
+              <a class="btn btn-primary" id="dl-uni-ttf" href="fonts/unicode/SantipurOT-Unicode.ttf" download="SantipurOT-Unicode.ttf">Download .TTF</a>
+              <a class="btn btn-outline" id="dl-uni-woff2" href="fonts/unicode/SantipurOT-Unicode.woff2" download="SantipurOT-Unicode.woff2">Download .WOFF2</a>
+            </div>
+            <p class="dl-btns-3">Need WOFF1? <a id="dl-uni-woff" href="fonts/unicode/SantipurOT-Unicode.woff" download="SantipurOT-Unicode.woff">Download SantipurOT-Unicode.woff (69.3 KB)</a></p>
+          </article>
+
+          <article class="dl-card">
+            <span class="pill pill-leg">Original Archive &bull; 2006</span>
+            <h3>Santipur OT Legacy</h3>
+            <p class="dl-sub">Unmodified 2006 release by Tikhomirov L.S. (aka LP&nbsp;das) using original Indic1 <code class="inline">deva</code> lookup tables.</p>
+            <ul class="dl-meta">
+              <li><span>Glyphs / UPM</span><strong>739 / 2000</strong></li>
+              <li><span>OpenType Script</span><strong>deva (Indic1)</strong></li>
+              <li><span>Version / Year</span><strong>1.1 / 2006</strong></li>
+              <li><span>TTF / WOFF / WOFF2</span><strong>137 KB / 70 KB / 51 KB</strong></li>
+            </ul>
+            <div class="dl-btns">
+              <a class="btn btn-outline" id="dl-leg-ttf" href="fonts/legacy/SantipurOT.ttf" download="SantipurOT.ttf">Download .TTF</a>
+              <a class="btn btn-outline" id="dl-leg-woff2" href="fonts/legacy/SantipurOT.woff2" download="SantipurOT.woff2">Download .WOFF2</a>
+            </div>
+            <p class="dl-btns-3">Need WOFF1? <a id="dl-leg-woff" href="fonts/legacy/SantipurOT.woff" download="SantipurOT.woff">Download SantipurOT.woff (69.7 KB)</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Browser Compiler (Web Worker) -->
+    <section id="compiler" aria-labelledby="compiler-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">In-Browser Compiler</span>
+          <h2 id="compiler-title">Build a Custom ZIP Bundle</h2>
+          <p>Select the font formats and helper files you need. CRC32 checksums and the ZIP archive are compiled locally inside a dedicated Web Worker so the page stays responsive.</p>
+        </div>
+
+        <div class="panel">
+          <div class="compiler-grid">
+            <fieldset class="bundle-checks">
+              <legend class="sr-only">Select files to include in your custom ZIP archive</legend>
+              <label class="check-row" for="chk-uni-ttf">
+                <input type="checkbox" id="chk-uni-ttf" checked>
+                <span class="check-meta">
+                  <span class="check-name">unicode/SantipurOT-Unicode.ttf</span>
+                  <span class="check-desc">Desktop OpenType/TrueType (Modernized v2.0)</span>
+                </span>
+                <span class="check-size">126.7 KB</span>
+              </label>
+              <label class="check-row" for="chk-uni-woff2">
+                <input type="checkbox" id="chk-uni-woff2" checked>
+                <span class="check-meta">
+                  <span class="check-name">unicode/SantipurOT-Unicode.woff2</span>
+                  <span class="check-desc">Modern compressed webfont</span>
+                </span>
+                <span class="check-size">51.1 KB</span>
+              </label>
+              <label class="check-row" for="chk-uni-woff">
+                <input type="checkbox" id="chk-uni-woff">
+                <span class="check-meta">
+                  <span class="check-name">unicode/SantipurOT-Unicode.woff</span>
+                  <span class="check-desc">Legacy WOFF1 webfont fallback</span>
+                </span>
+                <span class="check-size">69.3 KB</span>
+              </label>
+              <label class="check-row" for="chk-leg-ttf">
+                <input type="checkbox" id="chk-leg-ttf" checked>
+                <span class="check-meta">
+                  <span class="check-name">legacy/SantipurOT.ttf</span>
+                  <span class="check-desc">Original 2006 unmodified release</span>
+                </span>
+                <span class="check-size">136.6 KB</span>
+              </label>
+              <label class="check-row" for="chk-leg-woff2">
+                <input type="checkbox" id="chk-leg-woff2" checked>
+                <span class="check-meta">
+                  <span class="check-name">legacy/SantipurOT.woff2</span>
+                  <span class="check-desc">Legacy webfont build</span>
+                </span>
+                <span class="check-size">51.2 KB</span>
+              </label>
+              <label class="check-row" for="chk-leg-woff">
+                <input type="checkbox" id="chk-leg-woff">
+                <span class="check-meta">
+                  <span class="check-name">legacy/SantipurOT.woff</span>
+                  <span class="check-desc">Legacy WOFF1 fallback</span>
+                </span>
+                <span class="check-size">69.7 KB</span>
+              </label>
+              <label class="check-row" for="chk-css">
+                <input type="checkbox" id="chk-css" checked>
+                <span class="check-meta">
+                  <span class="check-name">santipur-ot.css</span>
+                  <span class="check-desc">Ready-to-use @font-face stylesheet</span>
+                </span>
+                <span class="check-size">~0.6 KB</span>
+              </label>
+              <label class="check-row" for="chk-readme">
+                <input type="checkbox" id="chk-readme" checked>
+                <span class="check-meta">
+                  <span class="check-name">README.md</span>
+                  <span class="check-desc">Credits, specifications &amp; changelog</span>
+                </span>
+                <span class="check-size">~0.5 KB</span>
+              </label>
+            </fieldset>
+
+            <div class="compiler-side">
+              <div>
+                <div class="compiler-summary">
+                  <span>Estimated Bundle</span>
+                  <strong id="est-size">367 KB</strong>
+                </div>
+                <p class="worker-note" style="margin-block-start: var(--space-3);">
+                  Uses pure-JS Store-ZIP with CRC32 verification executed off the main thread in a Web Worker (with automatic main-thread fallback if workers are restricted). Zero bytes leave your device.
+                </p>
+              </div>
+
+              <div class="progress-wrap">
+                <label class="sr-only" for="compile-progress">ZIP compilation progress</label>
+                <progress class="progress-bar" id="compile-progress" max="100" value="0"></progress>
+                <p class="compile-status" id="compile-status" role="status" aria-live="polite">Ready to compile.</p>
+                <button type="button" class="btn btn-vermilion btn-block" id="btn-compile-zip">Build &amp; Download ZIP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Specimens / Demo -->
+    <section id="specimens" aria-labelledby="specimens-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Live Rendering</span>
+          <h2 id="specimens-title">Typographic Specimens</h2>
+          <p>Classical Sanskrit verses, stacked conjuncts, and Vedic accents rendered live with the modernized <code class="inline">SantipurOT-Unicode</code> webfont.</p>
+        </div>
+
+        <div class="specimen-grid">
+          <article class="spec-card">
+            <h3 class="spec-label">Bhagavad Gītā 2.47</h3>
+            <p class="spec-deva" lang="sa-Deva">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥</p>
+            <p class="spec-itrans" lang="en">karmaNyevAdhikAraste mA phaleShu kadAchana | mA karmaphalaheturbhUrmA te sa~Ngo.astvakarmaNi ||</p>
+          </article>
+          <article class="spec-card">
+            <h3 class="spec-label">Īśāvāsya Upaniṣad 1</h3>
+            <p class="spec-deva" lang="sa-Deva">ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् ।<br>तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥</p>
+            <p class="spec-itrans" lang="en">IshA vAsyamidaM sarvaM yatki~ncha jagatyAM jagat | tena tyaktena bhu~njIthA mA gR^idhaH kasyasviddhanam ||</p>
+          </article>
+          <article class="spec-card">
+            <h3 class="spec-label">Stacked Conjuncts &amp; Rakāra</h3>
+            <p class="spec-deva" lang="sa-Deva">पञ्च किञ्चित् वाञ्छा पञ्जरम् राज्ञी<br>द्व्यक्षर बद्ध्य धृतराष्ट्र संस्कृतम् श्री</p>
+            <p class="spec-itrans" lang="en">pa~ncha ki~nchit vA~nChA pa~njaram rAj~nI &middot; dvyakShara baddhya dhR^itarAShTra saMskR^itam shrI</p>
+          </article>
+          <article class="spec-card">
+            <h3 class="spec-label">Repha + Bindu &amp; Vedic Accents</h3>
+            <p class="spec-deva" lang="sa-Deva">व्यर्थं वीर्यं कार्यं धर्मं सर्वं पूर्णं<br>अर्थीं अर्थें अर्थैं अर्थों अर्थौं &nbsp; अ॑ इ॒ उ᳚ ꣳ अ‐ब</p>
+            <p class="spec-itrans" lang="en">vyarthaM vIryaM kAryaM dharmaM sarvaM pUrNaM &middot; arthIM artheM arthaiM arthoM arthauM &middot; U+0951/0952/1CDA/A8F3</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Playground -->
+    <section id="playground" aria-labelledby="playground-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Type Tester</span>
+          <h2 id="playground-title">Interactive Playground</h2>
+          <p>Type Unicode Devanagari directly or switch to live <strong>ITRANS (v5.30)</strong> transliteration. Compare Legacy (2006) against Modernized Unicode side-by-side.</p>
+        </div>
+
+        <div class="panel">
+          <div class="pg-toolbar">
+            <div class="seg-group" role="group" aria-label="Input encoding mode">
+              <button type="button" class="seg-btn active" data-input-mode="unicode" aria-pressed="true">Unicode Input</button>
+              <button type="button" class="seg-btn" data-input-mode="itrans" aria-pressed="false">ITRANS &rarr; Devanagari</button>
+            </div>
+            <div class="seg-group" role="group" aria-label="Font preview mode">
+              <button type="button" class="seg-btn active" data-view-mode="unicode" aria-pressed="true">Modernized</button>
+              <button type="button" class="seg-btn" data-view-mode="legacy" aria-pressed="false">Legacy</button>
+              <button type="button" class="seg-btn" data-view-mode="compare" aria-pressed="false">Compare Both</button>
+            </div>
+          </div>
+
+          <div class="sliders-row">
+            <div class="slider-item">
+              <label for="sz-range">Size</label>
+              <input type="range" id="sz-range" min="22" max="92" value="40">
+              <span class="slider-val" id="sz-val">40px</span>
+            </div>
+            <div class="slider-item">
+              <label for="lh-range">Line Height</label>
+              <input type="range" id="lh-range" min="115" max="210" value="155">
+              <span class="slider-val" id="lh-val">1.55</span>
+            </div>
+            <div class="slider-item">
+              <label for="ls-range">Tracking</label>
+              <input type="range" id="ls-range" min="-2" max="6" value="0" step="0.5">
+              <span class="slider-val" id="ls-val">0px</span>
+            </div>
+            <div class="seg-group" role="group" aria-label="Text alignment">
+              <button type="button" class="seg-btn active" data-align="left" aria-pressed="true">Left</button>
+              <button type="button" class="seg-btn" data-align="center" aria-pressed="false">Center</button>
+              <button type="button" class="seg-btn" data-align="right" aria-pressed="false">Right</button>
+            </div>
+          </div>
+
+          <div class="presets-bar" role="group" aria-label="Sample text presets">
+            <span class="bar-lbl">Presets:</span>
+            <button type="button" class="chip active" data-preset="repha" aria-pressed="true">Repha &amp; Bindu</button>
+            <button type="button" class="chip" data-preset="gita" aria-pressed="false">Gītā 2.47</button>
+            <button type="button" class="chip" data-preset="isha" aria-pressed="false">Īśāvāsya 1</button>
+            <button type="button" class="chip" data-preset="conjuncts" aria-pressed="false">Conjuncts</button>
+            <button type="button" class="chip" data-preset="vedic" aria-pressed="false">Vedic &amp; New</button>
+          </div>
+
+          <div class="diacritics-bar" id="diacritics-bar" role="group" aria-label="Quick character insert buttons"></div>
+
+          <div class="pg-io">
+            <div>
+              <div class="io-header">
+                <label id="input-label" for="pg-input">Unicode Devanagari Text</label>
+                <div class="io-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-deva">Copy Devanagari</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-clear">Clear</button>
+                </div>
+              </div>
+              <textarea id="pg-input" spellcheck="false" aria-describedby="input-label"></textarea>
+            </div>
+
+            <div class="preview-grid" id="preview-grid">
+              <div class="preview-pane" id="pane-uni">
+                <span class="pane-tag pill-uni">Santipur OT Unicode (Modernized &bull; 741 glyphs)</span>
+                <p class="preview-text font-uni" id="out-uni" lang="sa-Deva"></p>
+              </div>
+              <div class="preview-pane" id="pane-leg" hidden>
+                <span class="pane-tag pill-leg">Santipur OT Legacy (2006 Original &bull; 739 glyphs)</span>
+                <p class="preview-text font-leg" id="out-leg" lang="sa-Deva"></p>
+              </div>
+            </div>
+
+            <div class="itrans-readout">
+              <span><strong>ITRANS v5.30:</strong> <span class="itrans-readout-text" id="out-itrans" aria-live="polite"></span></span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-itrans">Copy ITRANS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Documentation & Changelog -->
+    <section id="upgrades" aria-labelledby="upgrades-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-eyebrow">Technical Documentation</span>
+          <h2 id="upgrades-title">Legacy vs. Modernized Unicode</h2>
+          <p>Verified differences against the original 2006 <code class="inline">SantipurOT.ttf</code> and Itranslator&nbsp;2003 <code class="inline">Sanskrit2003.ttf</code>.</p>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="cmp">
+            <caption>Comparison of Santipur OT Legacy (2006) and Modernized Unicode (v2.0)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature / Slot</th>
+                <th scope="col">Legacy (2006)</th>
+                <th scope="col">Modernized (v2.0)</th>
+                <th scope="col">Technical Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Repha + Anusvāra<br><code class="inline">uniE121</code></th>
+                <td class="leg-cell" lang="sa-Deva">व्यर्थं वीर्यं</td>
+                <td class="deva-cell" lang="sa-Deva">व्यर्थं वीर्यं</td>
+                <td>Replaced with <code class="inline">Sanskrit2003 glyph86</code> (+35 y-shift, stem <code class="inline">x=-200</code>, hook <code class="inline">[-561,-1]</code>, bindu <code class="inline">[-280,-73]</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Matra + Repha + Bindu<br><code class="inline">uniE14E–E16E</code></th>
+                <td class="leg-cell" lang="sa-Deva">अर्थीं अर्थों</td>
+                <td class="deva-cell" lang="sa-Deva">अर्थीं अर्थों</td>
+                <td>Updated all 5 ligatures (<code class="inline">ī</code>, <code class="inline">e</code>, <code class="inline">ai</code>, <code class="inline">o</code>, <code class="inline">au</code>) using <code class="inline">0.94×</code> scaled <code class="inline">glyph86</code> anchored to each glyph's hook.</td>
+              </tr>
+              <tr>
+                <th scope="row">Script Shaping<br><code class="inline">GSUB / GPOS</code></th>
+                <td><code class="inline">deva</code> only</td>
+                <td><code class="inline">dev2</code> + <code class="inline">deva</code> + <code class="inline">DFLT</code></td>
+                <td>Added dedicated Indic2 <code class="inline">blwf</code> lookup (<code class="inline">virama + ra → uniE13C</code>) alongside Indic1 L3 (<code class="inline">ra + virama</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Vedic &amp; Hyphen</th>
+                <td class="leg-cell" lang="sa-Deva">उ᳚ ꣳ अ‐ब</td>
+                <td class="deva-cell" lang="sa-Deva">उ᳚ ꣳ अ‐ब</td>
+                <td>Added <code class="inline">U+1CDA</code> (double svarita, GID 739), <code class="inline">U+A8F3</code> (candrabindu virama, GID 740), and mapped <code class="inline">U+2010</code> (hyphen, GID 16).</td>
+              </tr>
+              <tr>
+                <th scope="row">PUA Compatibility</th>
+                <td>400 slots</td>
+                <td>400 slots</td>
+                <td>399 of 400 PUA glyphs (<code class="inline">U+E000–E18F</code>) match Itranslator&nbsp;2003 <code class="inline">Sanskrit2003.ttf</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-cards">
+          <article class="doc-card">
+            <h3>Encoding &amp; Input Scheme</h3>
+            <p>The playground converts live between <strong>ITRANS v5.30</strong> (e.g., <code class="inline">pa~ncha</code>, <code class="inline">vyarthaM</code>, <code class="inline">dhR^itarAShTra</code>) and Unicode Devanagari without server requests.</p>
+          </article>
+          <article class="doc-card">
+            <h3>Credits &amp; Attribution</h3>
+            <p>Original <code class="inline">SantipurOT.ttf</code> (2006) &copy; Tikhomirov L.S. (aka LP&nbsp;das), Russia. Dual-script modernization and web foundry maintained at <a href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer">druvx13/Santipur-OT</a>.</p>
+          </article>
+          <article class="doc-card">
+            <h3>License &amp; Privacy</h3>
+            <p>Distributed for free scholarly and personal use respecting the original 2006 copyright notice. This static site makes zero tracking requests and compiles ZIP archives strictly in browser memory.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Santipur OT</strong> &mdash; Original font &copy; Tikhomirov L.S. (LP&nbsp;das), 2006.
+        Runs 100% locally in your browser &bull; Zero external tracking.
+      </div>
+      <div class="footer-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#compiler">Compiler</a>
+        <a href="#playground">Playground</a>
+        <a href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/transliterate.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
