@@ -2,6 +2,12 @@
 
 Technical reference for **Santipur OT Unicode (v2.0)** compared against the original **Santipur OT Legacy (2006, v1.1)** release and **Itranslator 2003 `Sanskrit2003.ttf`**.
 
+## Provenance and Scope
+
+The legacy font's embedded metadata credits Tikhomirov L.S. (aka LP das), 2006. This repository's Unicode build is a modernization of the pre-existing modified **Santipur OT**, not a direct modernization of **Santipur 99**. The Itranslator archive lists Santipur 99 and the later SantipurOT OpenType font separately: [Fonts and technical manuals for Itranslator](https://sanskritweb.net/itrans/). The intermediate Santipur OT modification is not included in this repository.
+
+The repository is released under the [SPDX Unlicense](../LICENSE). The embedded legacy font copyright metadata is retained as provenance.
+
 ---
 
 ## 1. Dual-Script Shaping (`dev2` + `deva` + `DFLT`)

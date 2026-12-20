@@ -1,10 +1,16 @@
 # Santipur OT
 
+[![License: Unlicense](https://img.shields.io/github/license/druvx13/Santipur-OT)](LICENSE)
+
 ![Santipur OT — Legacy & Modernized Unicode Devanagari Foundry](docs/images/banner-specimen.png)
 
-A classical Devanagari calligraphic OpenType typeface originally created by **Tikhomirov L.S. (aka LP das, 2006)**, preserved in its original legacy release and modernized with dual-script `dev2` + `deva` OpenType shaping, Vedic accent coverage, and Itranslator 2003-matched `repha + bindu` ligatures.
+Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.
 
-This repository hosts the verified font binaries (`TTF`, `WOFF`, `WOFF2`), technical OpenType documentation, and the static **GitHub Pages** foundry featuring direct downloads, a Web Worker ZIP bundle compiler, and a live **ITRANS (v5.30)** ↔ Unicode Devanagari type tester.
+The legacy Santipur OT font metadata credits **Tikhomirov L.S. (aka LP das, 2006)**. This repository's Unicode build modernizes the pre-existing modified Santipur OT; it is not a direct modernization of Santipur 99. The [Itranslator archive](https://sanskritweb.net/itrans/) describes Santipur 99 and the later SantipurOT OpenType font as separate font downloads. The intermediate Santipur OT modification is not included in this repository.
+
+The Unicode build adds dual-script `dev2` + `deva` shaping, Vedic accent coverage, and updated `repha + bindu` ligatures. The repository includes `TTF`, `WOFF`, and `WOFF2` font binaries, technical OpenType references, and a static foundry with direct downloads, a browser-side ZIP compiler, and live **ITRANS v5.30** ↔ Unicode Devanagari conversion.
+
+**Try it online:** [Santipur OT GitHub Pages foundry](https://druvx13.github.io/Santipur-OT/) · **Source:** [GitHub repository](https://github.com/druvx13/Santipur-OT)
 
 ---
 
@@ -129,7 +135,17 @@ The static site hosted from the repository root requires **zero server-side code
 │       ├── compare-vedic-shaping.png    # Dual-script conjuncts and added Unicode slots
 │       ├── added-glyphs.png             # Magnified cards for uniE121, U+1CDA, U+A8F3, U+2010
 │       └── classical-specimens.png      # 2×2 classical Sanskrit specimen sheet
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md         # Pull-request checklist
 ├── CHANGELOG.md                         # Release history
+├── CHANGES.md                           # Documentation and SEO changes
+├── CONTRIBUTING.md                      # Development and contribution guidance
+├── LICENSE                              # SPDX Unlicense
+├── MIGRATION.md                         # Historical site migration notes
+├── SECURITY.md                          # Private vulnerability reporting guidance
+├── SEO.md                               # GitHub Pages and search-engine configuration
+├── robots.txt                           # Crawler access and sitemap location
+├── sitemap.xml                          # Published HTML page sitemap
 └── README.md                            # Project documentation
 ```
 
@@ -145,6 +161,24 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/`. All paths in HTML, CSS, and JavaScript are strictly relative, so the site works identically from a root domain or a GitHub Pages project subpath (`/Santipur-OT/`).
 
+There is no package manifest, dependency installation, build step, or automated test suite. For a basic transliteration smoke check in Node.js:
+
+```bash
+node -e "const t=require('./assets/js/transliterate.js'); console.log(t.itransToDeva('pa~ncha')); console.log(t.devaToItrans('पञ्च'))"
+```
+
+Both outputs should be `पञ्च` and `pa~ncha`, respectively.
+
+For JavaScript syntax checks, use Node.js:
+
+```bash
+node --check assets/js/app.js
+node --check assets/js/compiler.worker.js
+node --check assets/js/transliterate.js
+```
+
+The live-page [W3C HTML Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F) and [W3C CSS Validator](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css) can be run after publishing. These are checker links, not claims that validation has passed. The page is HTML5, not XHTML, and no XHTML badge applies. W3C does not provide a JavaScript validator badge; Node's syntax check is local and is not a complete JavaScript correctness test.
+
 ---
 
 ## Documentation Index
@@ -152,7 +186,11 @@ Then open `http://localhost:8000/`. All paths in HTML, CSS, and JavaScript are s
 - [**Complete Glyph Atlas (All 741 Glyphs)**](docs/GLYPH_CATALOG.md) — 10 Cairo-rendered vector contact sheets (`GID 000`–`740`) plus full GID/Unicode/width index table.
 - [**OpenType Shaping & Glyph Notes**](docs/SHAPING_AND_GLYPHS.md) — `dev2`/`deva`/`DFLT` parity, `blwf` fix, `repha + bindu` geometry, added Vedic/punctuation slots, and PUA compatibility.
 - [**ITRANS v5.30 Transliteration Reference**](docs/ITRANS_REFERENCE.md) — Independent vowels, mātrās, consonants, special conjuncts, Vedic/punctuation marks, and round-trip examples.
+- [**Migration Guide**](MIGRATION.md) — Notes on the historical transition from a single-file site to the current multi-file static site.
 - [**Changelog**](CHANGELOG.md) — Versioned history of font modernization and web foundry releases.
+- [**Contributing**](CONTRIBUTING.md) — Development and pull-request guidance.
+- [**Security**](SECURITY.md) — Private vulnerability reporting guidance.
+- [**SEO and GitHub Pages operations**](SEO.md) — Crawl configuration, metadata, and manual search-engine setup.
 
 ---
 
@@ -162,4 +200,4 @@ Then open `http://localhost:8000/`. All paths in HTML, CSS, and JavaScript are s
 - **PUA & `repha + bindu` Reference Geometry:** Compared against Itranslator 2003 `Sanskrit2003.ttf` (`glyph86`).
 - **Unicode Modernization & Web Foundry:** Maintained at [`github.com/druvx13/Santipur-OT`](https://github.com/druvx13/Santipur-OT).
 
-Distributed for scholarly, educational, and personal use in accordance with the original 2006 copyright notice.
+This repository is released under the [SPDX Unlicense](LICENSE). The legacy font metadata credits Tikhomirov L.S. (aka LP das), 2006.
