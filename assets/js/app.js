@@ -146,8 +146,8 @@
       const iconSun = themeBtn.querySelector('.icon-sun');
       const iconMoon = themeBtn.querySelector('.icon-moon');
       if (iconSun && iconMoon) {
-        iconSun.hidden = mode !== 'dark';
-        iconMoon.hidden = mode === 'dark';
+        iconSun.classList.toggle('icon-hidden', mode !== 'dark');
+        iconMoon.classList.toggle('icon-hidden', mode === 'dark');
       }
     }
   }
