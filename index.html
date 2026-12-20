@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Santipur OT — Legacy &amp; Modernized Unicode Devanagari Foundry</title>
-  <meta name="description" content="Download legacy (2006) and modernized dual-script dev2+deva Unicode builds of Santipur OT, compile custom ZIP bundles in your browser with a Web Worker, and test with live ITRANS v5.30 &amp; Unicode Devanagari.">
+  <title>Sanskrit Devanagari OpenType Font &amp; ITRANS Playground | Santipur OT</title>
+  <meta name="description" content="Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://druvx13.github.io/Santipur-OT/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Santipur OT">
+  <meta property="og:title" content="Sanskrit Devanagari OpenType Font &amp; ITRANS Playground | Santipur OT">
+  <meta property="og:description" content="Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.">
+  <meta property="og:url" content="https://druvx13.github.io/Santipur-OT/">
+  <meta property="og:image" content="https://druvx13.github.io/Santipur-OT/docs/images/banner-specimen.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="380">
+  <meta property="og:image:alt" content="Santipur OT Devanagari calligraphic type specimen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanskrit Devanagari OpenType Font &amp; ITRANS Playground | Santipur OT">
+  <meta name="twitter:description" content="Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.">
+  <meta name="twitter:image" content="https://druvx13.github.io/Santipur-OT/docs/images/banner-specimen.png">
+  <meta name="twitter:image:alt" content="Santipur OT Devanagari calligraphic type specimen">
   <meta name="theme-color" content="#173d2d" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="fonts/unicode/SantipurOT-Unicode.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,16 +28,40 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Santipur OT",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Web, Windows, macOS, Linux",
-    "description": "Classical Devanagari calligraphic OpenType font (2006 original and modernized v2.0 dual-script dev2+deva Unicode build) with browser-side ZIP compiler and ITRANS v5.30 type tester.",
-    "url": "https://github.com/druvx13/Santipur-OT",
-    "author": {
-      "@type": "Person",
-      "name": "Tikhomirov L.S. (LP das)"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://druvx13.github.io/Santipur-OT/#website",
+        "url": "https://druvx13.github.io/Santipur-OT/",
+        "name": "Santipur OT",
+        "description": "Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://druvx13.github.io/Santipur-OT/#webpage",
+        "url": "https://druvx13.github.io/Santipur-OT/",
+        "name": "Sanskrit Devanagari OpenType Font & ITRANS Playground | Santipur OT",
+        "description": "Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.",
+        "isPartOf": {
+          "@id": "https://druvx13.github.io/Santipur-OT/#website"
+        },
+        "mainEntity": {
+          "@id": "https://github.com/druvx13/Santipur-OT#source"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://github.com/druvx13/Santipur-OT#source",
+        "name": "Santipur OT",
+        "description": "Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.",
+        "codeRepository": "https://github.com/druvx13/Santipur-OT",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Modern web browsers",
+        "license": "https://spdx.org/licenses/Unlicense"
+      }
+    ]
   }
   </script>
 </head>
@@ -73,9 +113,9 @@
         <p class="hero-deva" lang="sa-Deva" aria-label="Shantipur O T, Samskritam">शान्तिपुर ओटी &bull; संस्कृतम्</p>
         <h1 id="hero-title">Santipur OT: Legacy &amp; Modernized Unicode</h1>
         <p class="hero-lead">
-          Classical Devanagari calligraphic typeface created by Tikhomirov L.S. (LP&nbsp;das, 2006),
-          preserved in its original legacy release and modernized with dual-script
-          <code class="inline">dev2</code>&nbsp;+&nbsp;<code class="inline">deva</code> OpenType shaping,
+          The legacy Santipur OT font is credited in its metadata to Tikhomirov L.S. (LP&nbsp;das, 2006).
+          This project modernizes the pre-existing modified Santipur OT, not Santipur 99 directly, adding
+          dual-script <code class="inline">dev2</code>&nbsp;+&nbsp;<code class="inline">deva</code> OpenType shaping,
           Vedic accents, and Itranslator&nbsp;2003-matched <code class="inline">repha&nbsp;+&nbsp;bindu</code> ligatures.
         </p>
         <div class="hero-actions">
@@ -434,15 +474,16 @@
         <div class="doc-cards">
           <article class="doc-card">
             <h3>Encoding &amp; Input Scheme</h3>
-            <p>The playground converts live between <strong>ITRANS v5.30</strong> (e.g., <code class="inline">pa~ncha</code>, <code class="inline">vyarthaM</code>, <code class="inline">dhR^itarAShTra</code>) and Unicode Devanagari without server requests.</p>
+            <p>The playground converts live between <strong>ITRANS v5.30</strong> (e.g., <code class="inline">pa~ncha</code>, <code class="inline">vyarthaM</code>, <code class="inline">dhR^itarAShTra</code>) and Unicode Devanagari without server requests. See the <a href="https://github.com/druvx13/Santipur-OT/blob/main/docs/ITRANS_REFERENCE.md">ITRANS conversion reference</a>.</p>
           </article>
           <article class="doc-card">
             <h3>Credits &amp; Attribution</h3>
-            <p>Original <code class="inline">SantipurOT.ttf</code> (2006) &copy; Tikhomirov L.S. (aka LP&nbsp;das), Russia. Dual-script modernization and web foundry maintained at <a href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer">druvx13/Santipur-OT</a>.</p>
+            <p>Original <code class="inline">SantipurOT.ttf</code> (2006) &copy; Tikhomirov L.S. (aka LP&nbsp;das), Russia. Read the <a href="https://github.com/druvx13/Santipur-OT/blob/main/docs/SHAPING_AND_GLYPHS.md">OpenType shaping and glyph notes</a> or visit <a href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer">druvx13/Santipur-OT</a>.</p>
           </article>
           <article class="doc-card">
             <h3>License &amp; Privacy</h3>
-            <p>Distributed for free scholarly and personal use respecting the original 2006 copyright notice. This static site makes zero tracking requests and compiles ZIP archives strictly in browser memory.</p>
+            <p><a class="badge" href="https://github.com/druvx13/Santipur-OT/blob/main/LICENSE">SPDX Unlicense</a></p>
+            <p>The legacy font metadata credits Tikhomirov L.S. (aka LP das), 2006. The static site makes no tracking requests and compiles ZIP archives in browser memory.</p>
           </article>
         </div>
       </div>
@@ -459,6 +500,8 @@
         <a href="#downloads">Downloads</a>
         <a href="#compiler">Compiler</a>
         <a href="#playground">Playground</a>
+        <a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F">Check HTML with W3C</a>
+        <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css">Check CSS with W3C</a>
         <a href="https://github.com/druvx13/Santipur-OT" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
     </div>
