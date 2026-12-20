@@ -177,7 +177,7 @@ node --check assets/js/compiler.worker.js
 node --check assets/js/transliterate.js
 ```
 
-The live-page [W3C HTML Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F) and [W3C CSS Validator](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css) can be run after publishing. These are checker links, not claims that validation has passed. The page is HTML5, not XHTML, and no XHTML badge applies. W3C does not provide a JavaScript validator badge; Node's syntax check is local and is not a complete JavaScript correctness test.
+Published files: [HTML checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F) · [CSS checker](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css)
 
 ---
 

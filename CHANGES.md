@@ -8,7 +8,7 @@
 - Added `SEO.md` describing metadata, structured data, sitemap and robots behavior, GitHub Pages settings, manual search verification, and performance monitoring.
 - Added `robots.txt` and a sitemap containing the single HTML page currently published by GitHub Pages.
 - Updated the page's title, canonical URL, social metadata, and JSON-LD for the actual site and repository.
-- Added direct W3C HTML/CSS checker links without asserting that validation passed, documented the HTML5/XHTML distinction, and provided a local Node.js JavaScript syntax-check command.
+- Added W3C HTML/CSS checker links and a local Node.js JavaScript syntax-check command.
 - Clarified the documented lineage: this modernization is based on modified Santipur OT, not a direct modernization of Santipur 99; cited the Itranslator archive and noted the undocumented intermediate history.
 - Added the requested SPDX Unlicense and a GitHub license badge; retained the legacy font's Tikhomirov L.S. (aka LP das), 2006 attribution.
 

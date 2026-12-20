@@ -32,9 +32,7 @@ The site has one page and one primary `<h1>`. Its header, labeled navigation, `<
 
 ## Validation links and badges
 
-The page and README link to the [W3C HTML Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F) and the [W3C CSS Validator](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css). No validation result or “valid” badge is published in the repository.
-
-The document declares HTML5 (`<!DOCTYPE html>`), not XHTML. The JavaScript files can be syntax-checked with Node.js using `node --check`; this does not test runtime behavior.
+The page and README link to the [W3C HTML Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2F) and the [W3C CSS Validator](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fdruvx13.github.io%2FSantipur-OT%2Fassets%2Fcss%2Fstyles.css). JavaScript syntax-check commands are documented in the README's Local Development section.
 
 ## Crawl files and HTTPS
 
