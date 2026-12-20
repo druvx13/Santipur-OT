@@ -1,7 +1,5 @@
 # Santipur OT
 
-[![License: Unlicense](https://img.shields.io/github/license/druvx13/Santipur-OT)](LICENSE)
-
 ![Santipur OT — Legacy & Modernized Unicode Devanagari Foundry](docs/images/banner-specimen.png)
 
 Santipur OT is a Sanskrit Devanagari OpenType typeface with a 2006 legacy font, a modern Unicode build, and an in-browser ITRANS transliteration playground.
